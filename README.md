@@ -6,7 +6,7 @@ The Workflow searches History and Bookmarks of the configured Browsers simulatio
 
 - Chromium
 - Google Chrome
-- Brave and Brave beta (Chromium)
+- Brave, Brave Origin and Brave Beta
 - MS Edge
 - Vivaldi
 - Opera
@@ -55,6 +55,9 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 This helps you quickly find where a bookmark is organized in your browser.
 
 ## Changelog
+
+### v4.5.8
+- Add support for Brave Origin browser
 
 ### v4.5.7
 - Fix URLs with a fragment being re-encoded when opened (e.g. draw.io/diagrams.net links, where `#...%2F...#%7B` became `#...%252F...%23%257B` and the page failed to load)
