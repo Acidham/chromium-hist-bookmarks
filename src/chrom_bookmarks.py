@@ -12,6 +12,7 @@ from Alfred3 import Items as Items
 from Alfred3 import Tools as Tools
 from browser_config import BOOKMARKS_MAP, get_browser_name_from_path
 from Favicon import Icons
+from search_match import rank
 
 
 # Show favicon in results or default wf icon
@@ -189,51 +190,6 @@ def get_safari_bookmarks_json(file: str, browser: str = "safari") -> list:
     return bookmarks
 
 
-def match(search_term: str, results: list) -> list:
-    """
-    Filters a list of tuples based on a search term.
-    Args:
-        search_term (str): The term to search for. Can include '&' or '|' to specify AND or OR logic.
-                          If empty, returns all results.
-        results (list): A list of tuples (name, url, path, browser) to search within.
-    Returns:
-        list: A list of tuples that match the search term based on the specified logic.
-    """
-    # If no search term, return all results
-    if not search_term:
-        return results
-    
-    def is_in_tuple(tple: tuple, st: str) -> bool:
-        # Search in name, url, path (but not browser)
-        # Only search first 3 elements for better performance
-        for e in tple[:3]:
-            if st.lower() in str(e).lower():
-                return True  # Early exit on first match
-        return False
-
-    result_lst = []
-    
-    # Parse search terms once
-    if '&' in search_term:
-        search_terms = search_term.split('&')
-        use_and_logic = True
-    elif '|' in search_term:
-        search_terms = search_term.split('|')
-        use_and_logic = False
-    else:
-        search_terms = search_term.split()
-        use_and_logic = search_operator_default
-    
-    # Determine check function once before loop
-    check_func = all if use_and_logic else any
-
-    for r in results:
-        if check_func(is_in_tuple(r, ts) for ts in search_terms):
-            result_lst.append(r)
-
-    return result_lst
-
-
 def main():
     # Log python version
     Tools.log("PYTHON VERSION:", sys.version)
@@ -264,7 +220,10 @@ def main():
                 bookmarks = get_all_urls(bm_json, browser)
                 Tools.log(
                     f"Loaded {len(bookmarks)} bookmarks from {bookmarks_file}")
-            matches.extend(match(query, bookmarks))
+            matches.extend(bookmarks)
+        # Rank all bookmarks by match quality: name > url > folder path
+        matches = rank(matches, query, [(0, 3.0), (1, 1.5), (2, 1.0)],
+                       search_operator_default)
         # finally remove duplicates from all browser bookmarks
         matches = removeDuplicates(matches)
         Tools.log(f"Total matches after deduplication: {len(matches)}")

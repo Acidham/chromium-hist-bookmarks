@@ -29,12 +29,28 @@ The Workflow searches History and Bookmarks of the configured Browsers simulatio
 
 Search History with keyword: `bh`
 
-Type `&` in between of the search terms to search for multiple entries e.g.:
- `Car&Bike` match entries with `Car or Bike rental` but NOT `Car driving school`
-
 ### Bookmarks
 
 Search Bookmarks with keyword: `bm`
+
+### Searching
+
+History (`bh`) and Bookmarks (`bm`) use the same search:
+
+* `car travel`: words are combined with the **Default Search Operator** from the workflow configuration
+  * `AND` (default): all words must match
+  * `OR`: any word may match
+* `car&travel`: all words must match, regardless of the setting
+* `car|travel`: any word may match, regardless of the setting
+* Word order does not matter and the search is case-insensitive
+
+Results are ranked by match quality, best match first:
+
+* Entries matching all words before entries matching only some
+* Matches in the title (or bookmark name) before matches in the URL or bookmark folder
+* Whole words before word beginnings before matches inside a word
+* Small typos are tolerated for words with 5 or more letters, e.g. `githb` finds `GitHub` (ranked below exact matches)
+* Equal matches keep the History order (most recent or most visited, depending on configuration)
 
 ### Other Actions
 
@@ -55,6 +71,13 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 This helps you quickly find where a bookmark is organized in your browser.
 
 ## Changelog
+
+### v4.6.0
+- Search results are ranked by match quality (all words first, title before URL)
+- Typo-tolerant (fuzzy) search for words with 5 or more letters (#35)
+- `car & travel` with spaces around `&` or `|` now works
+- Visit counts and dates are no longer searched as text
+- History and Bookmarks share the same search logic (`search_match.py`), no extra Python packages required
 
 ### v4.5.8
 - Add support for Brave Origin browser

@@ -8,13 +8,13 @@ import sys
 import time
 import uuid
 from multiprocessing.pool import ThreadPool as Pool
-from unicodedata import normalize
 
 from Alfred3 import AlfJson as AlfJson
 from Alfred3 import Items as Items
 from Alfred3 import Tools as Tools
 from browser_config import HISTORY_MAP, get_browser_name_from_path
 from Favicon import Icons
+from search_match import rank
 
 # Get Browser Histories to load per env (true/false)
 HISTORIES = list()
@@ -92,22 +92,20 @@ def get_histories(dbs: list, query: str = "") -> list:
     # Flatten results using list comprehension for better performance
     matches = [item for r in results for item in r]
 
-    # Only filter by search terms if query is provided
-    if query:
-        results = search_in_tuples(matches, query)
-    else:
-        results = matches
-
     # Remove duplicate Entries
-    results = removeDuplicates(results)
+    results = removeDuplicates(matches)
     # Remove ignored domains
     if ignored_domains:
         results = remove_ignored_domains(results, ignored_domains)
     # Sort by element. Element 2=visits, 3=timestamp (recent)
     sort_by = 3 if sort_recent else 2
-    # Sort based on visits or recency
+    # Sort based on visits or recency (also the tie-breaker for ranking)
     results = Tools.sortListTuple(results, sort_by)
-    # Reduce search results to 30 AFTER sorting
+    # Rank by match quality: title (index 1) weighs more than url (index 0)
+    if query:
+        results = rank(results, query, [(1, 3.0), (0, 1.0)],
+                       search_operator_default)
+    # Reduce search results to 30 AFTER ranking
     results = results[:30]
     return results
 
@@ -187,29 +185,6 @@ def sql(db: str, browser: str) -> list:
     return res
 
 
-def get_search_terms(search: str) -> tuple:
-    """
-    Explode search term string - now defaults to AND for multiple words
-
-    Args:
-        search(str): search term(s), can contain & or | for explicit operators
-
-    Returns:
-        tuple: Tuple with search terms
-    """
-    # Check for explicit operators first
-    if "&" in search:
-        search_terms = tuple(search.split("&"))
-    elif "|" in search:
-        search_terms = tuple(search.split("|"))
-    else:
-        # Default behavior: split by spaces and treat as AND
-        search_terms = tuple(search.split())
-
-    search_terms = [normalize("NFC", s) for s in search_terms]
-    return search_terms
-
-
 def removeDuplicates(li: list) -> list:
     """
     Removes Duplicates from history file, keeping entry with most visits.
@@ -231,41 +206,6 @@ def removeDuplicates(li: list) -> list:
             if visits > existing[2] or (visits == existing[2] and timestamp > existing[3]):
                 unique_entries[url] = (url, title, visits, timestamp, browser)
     return list(unique_entries.values())
-
-
-def search_in_tuples(tuples: list, search: str) -> list:
-    """
-    Search for search term in list of tuples
-
-    Args:
-        tuples(list): List contains tuple to search
-        search(str): Search string (multiple words default to AND)
-
-    Returns:
-        list: tuple list with result of query string
-    """
-
-    def is_in_tuple(tple: tuple, st: str) -> bool:
-        # Search only first 4 elements (url, title, visits, timestamp)
-        # Skip browser name at index 4 for better performance
-        for e in tple[:4]:
-            if st.lower() in str(e).lower():
-                return True  # Early exit on first match
-        return False
-
-    search_terms = get_search_terms(search)
-    result = list()
-
-    # Determine search logic once before loop for better performance
-    use_and_logic = ("&" in search) or (
-        "|" not in search and search_operator_default)
-    check_func = all if use_and_logic else any
-
-    for t in tuples:
-        if check_func(is_in_tuple(t, ts) for ts in search_terms):
-            result.append(t)
-
-    return result
 
 
 def formatTimeStamp(time_ms: int, fmt: str = '%d. %B %Y') -> str:

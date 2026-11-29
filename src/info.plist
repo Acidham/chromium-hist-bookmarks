@@ -758,12 +758,27 @@ The Workflow searches History and Bookmarks of the configured Browsers simulatio
 
 ## Usage
 
-### Bookmarks Search
+Search History with keyword: `bh`  
+Search Bookmarks with keyword: `bm`
 
-Search History and Bookmarks:    
-Type `&amp;` in between of the search terms to search for multiple entries e.g.: 
- `Car&amp;Bike` match entries with `Car or Bike rental` but NOT `Car driving school`
-You can setup search operator default to change behaviour
+### Searching
+
+History (`bh`) and Bookmarks (`bm`) use the same search:
+
+* `car travel`: words are combined with the **Default Search Operator** from the workflow configuration
+  * `AND` (default): all words must match
+  * `OR`: any word may match
+* `car&amp;travel`: all words must match, regardless of the setting
+* `car|travel`: any word may match, regardless of the setting
+* Word order does not matter and the search is case-insensitive
+
+Results are ranked by match quality, best match first:
+
+* Entries matching all words before entries matching only some
+* Matches in the title (or bookmark name) before matches in the URL or bookmark folder
+* Whole words before word beginnings before matches inside a word
+* Small typos are tolerated for words with 5 or more letters, e.g. `githb` finds `GitHub` (ranked below exact matches)
+* Equal matches keep the History order (most recent or most visited, depending on configuration)
 
 
 ### Other Actions
@@ -1361,7 +1376,8 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 			<string>Sets how multiple words are combined:
 AND = all terms must match (default)
 OR = any term can match
-(You can still use &amp; or | in queries to override)</string>
+(You can still use &amp; or | in queries to override)
+Results are ranked by match quality and tolerate small typos.</string>
 			<key>label</key>
 			<string>Default Search Operator</string>
 			<key>type</key>
@@ -1373,7 +1389,7 @@ OR = any term can match
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>4.5.8</string>
+	<string>4.6.0</string>
 	<key>webaddress</key>
 	<string>https://github.com/Acidham/chromium-hist-bookmarks</string>
 </dict>
