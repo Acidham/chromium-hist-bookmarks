@@ -12,6 +12,8 @@ The Workflow searches History and Bookmarks of the configured Browsers simulatio
 - Opera
 - Sidekick
 - Arc
+- Dia
+- Thorium
 - Comet (Perplexity AI)
 - Crest (history across all Spaces)
 - Helium
