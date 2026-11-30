@@ -747,6 +747,7 @@ The Workflow searches History and Bookmarks of the configured Browsers simulatio
 - Dia
 - Thorium
 - Comet (Perplexity AI)
+- Crest (history across all Spaces)
 - ChatGPT Atlas
 - Safari
 - Helium
@@ -1219,6 +1220,25 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 				<key>required</key>
 				<false/>
 				<key>text</key>
+				<string>Crest</string>
+			</dict>
+			<key>description</key>
+			<string></string>
+			<key>label</key>
+			<string></string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>crest</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<false/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
 				<string>Helium</string>
 			</dict>
 			<key>description</key>
@@ -1389,7 +1409,7 @@ Results are ranked by match quality and tolerate small typos.</string>
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>4.6.0</string>
+	<string>4.6.1</string>
 	<key>webaddress</key>
 	<string>https://github.com/Acidham/chromium-hist-bookmarks</string>
 </dict>

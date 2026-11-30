@@ -5,6 +5,8 @@ Centralized browser configuration for the Alfred workflow.
 Contains all browser-related paths and mappings.
 """
 
+from fnmatch import fnmatchcase
+
 # Browser application paths
 BROWSER_APPS = {
     "brave": "/Applications/Brave Browser.app",
@@ -20,6 +22,7 @@ BROWSER_APPS = {
     "dia": "/Applications/Dia.app",
     "thorium": "/Applications/Thorium.app",
     "comet": "/Applications/Comet.app",
+    "crest": "/Applications/Crest.app",
     "helium": "/Applications/Helium.app",
     "atlas": "/Applications/ChatGPT Atlas.app",
     "safari": "/Applications/Safari.app"
@@ -40,6 +43,7 @@ HISTORY_MAP = {
     "dia": "Library/Application Support/Dia/User Data/Default/History",
     "thorium": "Library/Application Support/Thorium/Default/History",
     "comet": "Library/Application Support/Comet/Default/History",
+    "crest": "Library/Application Support/Crest/Chromium/*/History",
     "helium": "Library/Application Support/net.imput.helium/Default/History",
     "atlas": "Library/Application Support/com.openai.atlas/browser-data/host/*/History",
     "safari": "Library/Safari/History.db"
@@ -60,6 +64,7 @@ BOOKMARKS_MAP = {
     "dia": "Library/Application Support/Dia/User Data/Default/Bookmarks",
     "thorium": "Library/Application Support/Thorium/Default/Bookmarks",
     "comet": "Library/Application Support/Comet/Default/Bookmarks",
+    "crest": "Library/Application Support/Crest/Chromium/Default/Bookmarks",
     "helium": "Library/Application Support/net.imput.helium/Default/Bookmarks",
     # Atlas stores per-profile data under a "user-<UUID>__<UUID>" directory
     # rather than the conventional "Default/" — use a glob; chrom_bookmarks.py
@@ -90,7 +95,7 @@ def get_browser_name_from_path(file_path: str, map_type: str = "history") -> str
         return "unknown"
 
     for browser_name, path in path_map.items():
-        if path in file_path:
+        if path in file_path or fnmatchcase(file_path, f"*{path}"):
             return browser_name
 
     return "unknown"
