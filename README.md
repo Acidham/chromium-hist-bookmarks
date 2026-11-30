@@ -1,6 +1,6 @@
 # Browser History and Bookmarks Search
 
-The Workflow searches History and Bookmarks of the configured Browsers simulatiously.
+The Workflow searches History and Bookmarks of the configured Browsers simultaneously.
 
 ## Supported Browsers
 
