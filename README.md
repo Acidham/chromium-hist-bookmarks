@@ -13,6 +13,7 @@ The Workflow searches History and Bookmarks of the configured Browsers simulatio
 - Sidekick
 - Arc
 - Comet (Perplexity AI)
+- Crest (history across all Spaces)
 - Helium
 - ChatGPT Atlas
 - Safari
@@ -71,6 +72,9 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 This helps you quickly find where a bookmark is organized in your browser.
 
 ## Changelog
+
+### v4.6.1
+- Add Crest browser support, including history across all Spaces
 
 ### v4.6.0
 - Search results are ranked by match quality (all words first, title before URL)
