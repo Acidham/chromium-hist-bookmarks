@@ -75,6 +75,9 @@ This helps you quickly find where a bookmark is organized in your browser.
 
 ## Changelog
 
+### v4.6.2
+- Fix crash (`FileNotFoundError`) when Alfred's `Workflow Data` or cache folder is missing, e.g. after clearing the Alfred cache (#57, thanks @ruczhangxy)
+
 ### v4.6.1
 - Add Crest browser support, including history across all Spaces
 
