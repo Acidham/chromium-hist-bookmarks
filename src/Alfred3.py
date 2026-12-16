@@ -441,8 +441,7 @@ class Tools(object):
 
         """
         data_dir = os.getenv("alfred_workflow_data")
-        if not (os.path.isdir(data_dir)):
-            os.mkdir(data_dir)
+        os.makedirs(data_dir, exist_ok=True)
         return data_dir
 
     @staticmethod
@@ -456,8 +455,7 @@ class Tools(object):
 
         """
         cache_dir = os.getenv("alfred_workflow_cache")
-        if not (os.path.isdir(cache_dir)):
-            os.mkdir(cache_dir)
+        os.makedirs(cache_dir, exist_ok=True)
         return cache_dir
 
     @staticmethod
