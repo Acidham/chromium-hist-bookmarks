@@ -732,7 +732,7 @@
 	<key>readme</key>
 	<string># Browser History and Bookmarks Search
 
-The Workflow searches History and Bookmarks of the configured Browsers simulatiously. 
+The Workflow searches History and Bookmarks of the configured Browsers simultaneously. 
 
 ## Supported Browsers
 
@@ -801,65 +801,65 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 			<key>note</key>
 			<string>Open URL in default browser (open_url.py)</string>
 			<key>xpos</key>
-			<real>1100</real>
+			<real>1100.0</real>
 			<key>ypos</key>
-			<real>45</real>
+			<real>45.0</real>
 		</dict>
 		<key>27EF6551-081A-4BF3-AE2C-3279905CA7FA</key>
 		<dict>
 			<key>xpos</key>
-			<real>1100</real>
+			<real>1100.0</real>
 			<key>ypos</key>
-			<real>235</real>
+			<real>235.0</real>
 		</dict>
 		<key>38524A1B-87A1-41F3-B2CF-CA3C100425E7</key>
 		<dict>
 			<key>xpos</key>
-			<real>435</real>
+			<real>435.0</real>
 			<key>ypos</key>
-			<real>75</real>
+			<real>75.0</real>
 		</dict>
 		<key>6B99D187-E195-432C-A079-D4A99D9A9B0D</key>
 		<dict>
 			<key>xpos</key>
-			<real>1250</real>
+			<real>1250.0</real>
 			<key>ypos</key>
-			<real>370</real>
+			<real>370.0</real>
 		</dict>
 		<key>6D4A6F5F-15FC-431F-88F2-BE22FAB284BB</key>
 		<dict>
 			<key>xpos</key>
-			<real>400</real>
+			<real>400.0</real>
 			<key>ypos</key>
-			<real>350</real>
+			<real>350.0</real>
 		</dict>
 		<key>6F7CBD9B-C876-48E2-B00E-92F71C1609A5</key>
 		<dict>
 			<key>xpos</key>
-			<real>1100</real>
+			<real>1100.0</real>
 			<key>ypos</key>
-			<real>370</real>
+			<real>370.0</real>
 		</dict>
 		<key>7165BB15-7EBA-4C9A-B906-CAB1EFF5BDA2</key>
 		<dict>
 			<key>xpos</key>
-			<real>990</real>
+			<real>990.0</real>
 			<key>ypos</key>
-			<real>70</real>
+			<real>70.0</real>
 		</dict>
 		<key>98ECB0ED-3639-43AB-9388-CF4ECAF82D2C</key>
 		<dict>
 			<key>xpos</key>
-			<real>400</real>
+			<real>400.0</real>
 			<key>ypos</key>
-			<real>500</real>
+			<real>500.0</real>
 		</dict>
 		<key>A1F782AE-40F5-47BE-BA57-F230607162D5</key>
 		<dict>
 			<key>xpos</key>
-			<real>30</real>
+			<real>30.0</real>
 			<key>ypos</key>
-			<real>50</real>
+			<real>50.0</real>
 		</dict>
 		<key>C8B5C9B5-DF95-428D-A2CB-4DFFD4773165</key>
 		<dict>
@@ -868,32 +868,32 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 			<key>note</key>
 			<string>Opens domain in standard Browser (domain.py)</string>
 			<key>xpos</key>
-			<real>840</real>
+			<real>840.0</real>
 			<key>ypos</key>
-			<real>130</real>
+			<real>130.0</real>
 		</dict>
 		<key>D09358D1-C880-4E62-837E-6648A334152E</key>
 		<dict>
 			<key>note</key>
 			<string>Action dispatcher (actions.py)</string>
 			<key>xpos</key>
-			<real>485</real>
+			<real>485.0</real>
 			<key>ypos</key>
-			<real>320</real>
+			<real>320.0</real>
 		</dict>
 		<key>DB96AF03-17C2-40AC-BDF7-E5EB7EAD8B25</key>
 		<dict>
 			<key>xpos</key>
-			<real>705</real>
+			<real>705.0</real>
 			<key>ypos</key>
-			<real>500</real>
+			<real>500.0</real>
 		</dict>
 		<key>E420908F-C5F5-44DD-AB95-0B375998DC6F</key>
 		<dict>
 			<key>xpos</key>
-			<real>30</real>
+			<real>30.0</real>
 			<key>ypos</key>
-			<real>470</real>
+			<real>470.0</real>
 		</dict>
 		<key>E48601B4-CA73-4C5B-9CF7-EC555651EE4D</key>
 		<dict>
@@ -902,23 +902,23 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 			<key>note</key>
 			<string>Dispatch to source browser (browser_dispatcher.py)</string>
 			<key>xpos</key>
-			<real>1100</real>
+			<real>1100.0</real>
 			<key>ypos</key>
-			<real>520</real>
+			<real>520.0</real>
 		</dict>
 		<key>F00B5055-2A7B-4DF4-AFAA-1B57E89B61DB</key>
 		<dict>
 			<key>xpos</key>
-			<real>660</real>
+			<real>660.0</real>
 			<key>ypos</key>
-			<real>315</real>
+			<real>315.0</real>
 		</dict>
 		<key>F6AD1C3A-83E8-47D0-A422-B5E4AF97EF82</key>
 		<dict>
 			<key>xpos</key>
-			<real>315</real>
+			<real>315.0</real>
 			<key>ypos</key>
-			<real>350</real>
+			<real>350.0</real>
 		</dict>
 	</dict>
 	<key>userconfigurationconfig</key>
@@ -1409,7 +1409,7 @@ Results are ranked by match quality and tolerate small typos.</string>
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>4.6.1</string>
+	<string>4.6.2</string>
 	<key>webaddress</key>
 	<string>https://github.com/Acidham/chromium-hist-bookmarks</string>
 </dict>
