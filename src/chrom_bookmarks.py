@@ -10,7 +10,10 @@ from typing import Union
 
 from Alfred3 import Items as Items
 from Alfred3 import Tools as Tools
-from browser_config import BOOKMARKS_MAP, get_browser_name_from_path
+from browser_config import (
+    BOOKMARKS_MAP, CHROME_BOOKMARK_FILES, CHROME_PROFILE_ROOT,
+    get_browser_name_from_path,
+)
 from Favicon import Icons
 from search_match import rank
 
@@ -22,11 +25,37 @@ show_favicon = Tools.getEnvBool("show_favicon")
 search_operator_default = Tools.getEnv(
     "search_operator_default", "AND").upper() != "OR"
 
+
+def get_chrome_bookmark_paths() -> list:
+    """Build literal bookmark paths from comma-separated Chrome profile folders."""
+    setting = Tools.getEnv("chrome_bookmark_profiles", "Default")
+    entries = [entry.strip() for entry in setting.split(',')]
+    if not any(entries):
+        entries = ["Default"]
+    profiles = []
+    for profile in entries:
+        if not profile:
+            continue
+        if (profile in ('.', '..') or '/' in profile or '\\' in profile
+                or '\0' in profile or os.path.isabs(profile)):
+            Tools.log(f"Invalid Chrome bookmark profile folder: {profile!r}")
+            continue
+        if profile not in profiles:
+            profiles.append(profile)
+    # Escape glob characters in folder names; these are literal profiles,
+    # unlike the wildcard paths used by some other browsers.
+    return [glob.escape(os.path.join(CHROME_PROFILE_ROOT, profile, name))
+            for profile in profiles for name in CHROME_BOOKMARK_FILES]
+
+
 BOOKMARKS = list()
-# Get Browser Histories to load based on user configuration
+# Get browser bookmarks to load based on user configuration
 for k in BOOKMARKS_MAP.keys():
     if Tools.getEnvBool(k):
-        BOOKMARKS.append(BOOKMARKS_MAP.get(k))
+        if k == "chrome":
+            BOOKMARKS.extend(get_chrome_bookmark_paths())
+        else:
+            BOOKMARKS.append(BOOKMARKS_MAP.get(k))
 
 
 def removeDuplicates(li: list) -> list:

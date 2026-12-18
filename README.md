@@ -36,6 +36,17 @@ Search History with keyword: `bh`
 
 Search Bookmarks with keyword: `bm`
 
+With **Google Chrome** enabled, set **Chrome bookmark profiles** in the workflow
+configuration to comma-separated profile folder names, e.g. `Default, Profile 1`.
+Use folder names, not full paths or Chrome display names. To find a folder name,
+open `chrome://version` and check the last component of **Profile Path**.
+An unset or blank setting searches `Default`.
+
+The workflow searches both `Bookmarks` and `AccountBookmarks` under each selected
+profile in `~/Library/Application Support/Google/Chrome`. Missing profiles or files
+are skipped, and duplicate URLs appear only once. Results retain Google Chrome as
+their source browser; this setting does not change history (`bh`) or other browsers.
+
 ### Searching
 
 History (`bh`) and Bookmarks (`bm`) use the same search:
@@ -74,6 +85,11 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 This helps you quickly find where a bookmark is organized in your browser.
 
 ## Changelog
+
+### v4.6.3
+- Chrome folder changed from ../Bookmarks to ../AccountBookmarks for profiles with Google account sync enabled. This fixes missing bookmarks for some users.
+- Add Chrome bookmark profile selection (e.g. `Default, Profile 1`), searching both `Bookmarks` and `AccountBookmarks` and deduplicating URLs across profiles.
+- Add "Inbound Configurations" for `bh` and `bm` so they can be used from other workflows.
 
 ### v4.6.2
 - Fix crash (`FileNotFoundError`) when Alfred's `Workflow Data` or cache folder is missing, e.g. after clearing the Alfred cache (#57, thanks @ruczhangxy)

@@ -49,12 +49,15 @@ HISTORY_MAP = {
     "safari": "Library/Safari/History.db"
 }
 
+CHROME_PROFILE_ROOT = "Library/Application Support/Google/Chrome"
+CHROME_BOOKMARK_FILES = ("Bookmarks", "AccountBookmarks")
+
 # Browser bookmark file paths (relative to user home directory)
 BOOKMARKS_MAP = {
     "brave": "Library/Application Support/BraveSoftware/Brave-Browser/Default/Bookmarks",
     "brave_origin": "Library/Application Support/BraveSoftware/Brave-Origin/Default/Bookmarks",
     "brave_beta": "Library/Application Support/BraveSoftware/Brave-Browser-Beta/Default/Bookmarks",
-    "chrome": "Library/Application Support/Google/Chrome/Default/Bookmarks",
+    "chrome": f"{CHROME_PROFILE_ROOT}/*/Bookmarks",
     "chromium": "Library/Application Support/Chromium/Default/Bookmarks",
     "opera": "Library/Application Support/com.operasoftware.Opera/Bookmarks",
     "sidekick": "Library/Application Support/Sidekick/Default/Bookmarks",
@@ -95,7 +98,11 @@ def get_browser_name_from_path(file_path: str, map_type: str = "history") -> str
         return "unknown"
 
     for browser_name, path in path_map.items():
-        if path in file_path or fnmatchcase(file_path, f"*{path}"):
+        paths = (path,)
+        if map_type == "bookmarks" and browser_name == "chrome":
+            paths = tuple(f"{CHROME_PROFILE_ROOT}/*/{name}"
+                          for name in CHROME_BOOKMARK_FILES)
+        if any(p in file_path or fnmatchcase(file_path, f"*{p}") for p in paths):
             return browser_name
 
     return "unknown"

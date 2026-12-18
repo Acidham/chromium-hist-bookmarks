@@ -319,6 +319,11 @@
 				<key>withspace</key>
 				<true/>
 			</dict>
+			<key>inboundconfig</key>
+			<dict>
+				<key>externalid</key>
+				<string>BrowserHistory</string>
+			</dict>
 			<key>type</key>
 			<string>alfred.workflow.input.scriptfilter</string>
 			<key>uid</key>
@@ -655,6 +660,11 @@
 				<key>withspace</key>
 				<true/>
 			</dict>
+			<key>inboundconfig</key>
+			<dict>
+				<key>externalid</key>
+				<string>Bookmarks</string>
+			</dict>
 			<key>type</key>
 			<string>alfred.workflow.input.scriptfilter</string>
 			<key>uid</key>
@@ -983,6 +993,27 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 			<string>checkbox</string>
 			<key>variable</key>
 			<string>chrome</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>Default</string>
+				<key>placeholder</key>
+				<string>Default, Profile 1</string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Enter comma-separated Chrome profile folder names, e.g. Default, Profile 1. To find yours, open chrome://version and check Profile Path.</string>
+			<key>label</key>
+			<string>Chrome bookmark profiles</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>chrome_bookmark_profiles</string>
 		</dict>
 		<dict>
 			<key>config</key>
@@ -1409,7 +1440,7 @@ Results are ranked by match quality and tolerate small typos.</string>
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>4.6.2</string>
+	<string>4.6.3</string>
 	<key>webaddress</key>
 	<string>https://github.com/Acidham/chromium-hist-bookmarks</string>
 </dict>
