@@ -36,6 +36,14 @@ Search History with keyword: `bh`
 
 Search Bookmarks with keyword: `bm`
 
+### Browser Profiles
+
+History and Bookmarks of **all profiles** of Chromium-based browsers are searched. The profiles are found automatically, nothing needs to be configured.
+
+* Bookmarks are read from both bookmark stores of a profile: `Bookmarks` (local) and `AccountBookmarks` (bookmarks of the signed-in Google account)
+* The same URL found in several profiles or stores is shown once
+* Uncheck **Search all browser profiles** in the workflow configuration to search the `Default` profile only
+
 ### Searching
 
 History (`bh`) and Bookmarks (`bm`) use the same search:
@@ -59,10 +67,11 @@ Results are ranked by match quality, best match first:
 
 Pressing `CMD` to enter `Other Actions...`:
 
+* `Open in Default Browser`: Opens the URL in the default Browser
 * `Copy to Clipboard`: Copies the URL into the Clipboard
-* `Open Domain`: Opens the domain  (e.g. www.google.com) in default Browser
+* `Open Domain`: Opens the domain (e.g. www.google.com) in the default Browser
 * `Open In...`: Opens the URL with the Alfred's build in Open-In other Browser
-* `Open in Source Browser`: Opens the URL in the Browser of origin
+* `Open in Source Browser`: Opens the URL in the Browser of origin, in the profile it came from (e.g. `Open URL in Chrome · Work`)
 
 ### Bookmark Location
 
@@ -74,6 +83,15 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 This helps you quickly find where a bookmark is organized in your browser.
 
 ## Changelog
+
+### v4.7.0
+- Fix Chrome bookmarks not found: bookmarks are now also read from `AccountBookmarks`, where Chrome stores the bookmarks of a signed-in account (#58, thanks @cdouglasnet for the report and the first fix in #59, and FireFingers21 on the Alfred Forum for the background)
+- History and Bookmarks of all profiles of Chromium-based browsers are searched, profiles are detected automatically
+- New option **Search all browser profiles** (default on) to limit the search to the `Default` profile
+- `Open in Source Browser` opens the URL in the profile it came from
+- Fix `Open in Source Browser` doing nothing
+- New first entry `Open in Default Browser` in `Other Actions...`
+- A History database that cannot be read no longer stops the whole search
 
 ### v4.6.2
 - Fix crash (`FileNotFoundError`) when Alfred's `Workflow Data` or cache folder is missing, e.g. after clearing the Alfred cache (#57, thanks @ruczhangxy)

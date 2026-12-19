@@ -10,7 +10,9 @@ from typing import Union
 
 from Alfred3 import Items as Items
 from Alfred3 import Tools as Tools
-from browser_config import BOOKMARKS_MAP, get_browser_name_from_path
+from browser_config import (BOOKMARK_FILES, BOOKMARKS_MAP, CHROMIUM_ROOTS,
+                            get_browser_name_from_path, get_profile_from_path,
+                            profile_files)
 from Favicon import Icons
 from search_match import rank
 
@@ -22,11 +24,16 @@ show_favicon = Tools.getEnvBool("show_favicon")
 search_operator_default = Tools.getEnv(
     "search_operator_default", "AND").upper() != "OR"
 
+# Search all browser profiles (default) or only the "Default" profile.
+# Missing variable (e.g. right after an update) means enabled.
+all_profiles = Tools.getEnv("all_profiles", "1") != "0"
+
 BOOKMARKS = list()
-# Get Browser Histories to load based on user configuration
+# Get browser bookmarks to load based on user configuration. Chromium-based
+# browsers are resolved per profile in paths_to_bookmarks().
 for k in BOOKMARKS_MAP.keys():
     if Tools.getEnvBool(k):
-        BOOKMARKS.append(BOOKMARKS_MAP.get(k))
+        BOOKMARKS.append(k if k in CHROMIUM_ROOTS else BOOKMARKS_MAP.get(k))
 
 
 def removeDuplicates(li: list) -> list:
@@ -108,6 +115,14 @@ def paths_to_bookmarks() -> list:
     user_dir = os.path.expanduser('~')
     valid_bms = list()
     for b in BOOKMARKS:
+        if b in CHROMIUM_ROOTS:
+            found = profile_files(b, BOOKMARK_FILES, all_profiles)
+            if not found:
+                Tools.log(f"{b} → no bookmark files found")
+            for c in found:
+                Tools.log(f"{c} → found")
+            valid_bms.extend(found)
+            continue
         full = os.path.join(user_dir, b)
         # Expand shell-style wildcards (e.g. for browsers with multiple
         # per-user profile directories such as ChatGPT Atlas). Non-glob
@@ -211,13 +226,20 @@ def main():
         bookmarks = []
         for bookmarks_file in bms:
             browser = get_browser_name_from_path(bookmarks_file, "bookmarks")
+            profile = get_profile_from_path(bookmarks_file)
             if "Safari" in bookmarks_file:
-                bookmarks = get_safari_bookmarks_json(bookmarks_file, browser)
+                bookmarks = [(*b, "") for b in
+                             get_safari_bookmarks_json(bookmarks_file, browser)]
                 Tools.log(f"Loaded {len(bookmarks)} Safari bookmarks")
                # pass
             else:
-                bm_json = get_json_from_file(bookmarks_file)
-                bookmarks = get_all_urls(bm_json, browser)
+                try:
+                    bm_json = get_json_from_file(bookmarks_file)
+                except (OSError, ValueError, KeyError) as e:
+                    Tools.log(f"Cannot read {bookmarks_file}: {e}")
+                    continue
+                bookmarks = [(*b, profile)
+                             for b in get_all_urls(bm_json, browser)]
                 Tools.log(
                     f"Loaded {len(bookmarks)} bookmarks from {bookmarks_file}")
             matches.extend(bookmarks)
@@ -232,7 +254,7 @@ def main():
         # generate list of matches for Favicon download
         ico_matches = []
         if show_favicon:
-            ico_matches = [(i2, i1) for i1, i2, i3, i4 in matches]
+            ico_matches = [(m[1], m[0]) for m in matches]
         # Heat Favicon Cache
         ico = Icons(ico_matches)
         # generate script filter output
@@ -249,9 +271,11 @@ def main():
                     name = url
             path = m[2] if len(m) > 2 else 'Unknown'
             browser = m[3] if len(m) > 3 else 'unknown'
-            # Combine url and browser with pipe separator
-            url_with_browser = f"{url}|{browser}"
-            Tools.log(f"Bookmark: '{name}' | Path: '{path}' | Browser: '{browser}'")
+            profile = m[4] if len(m) > 4 else ''
+            # Combine url, browser and profile with pipe separator
+            url_with_browser = f"{url}|{browser}|{profile}"
+            Tools.log(
+                f"Bookmark: '{name}' | Path: '{path}' | Browser: '{browser}' | Profile: '{profile}'")
             wf.setItem(
                 title=name,
                 subtitle=f"{url[:80]}",

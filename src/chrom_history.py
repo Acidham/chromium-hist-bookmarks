@@ -12,15 +12,22 @@ from multiprocessing.pool import ThreadPool as Pool
 from Alfred3 import AlfJson as AlfJson
 from Alfred3 import Items as Items
 from Alfred3 import Tools as Tools
-from browser_config import HISTORY_MAP, get_browser_name_from_path
+from browser_config import (CHROMIUM_ROOTS, HISTORY_FILES, HISTORY_MAP,
+                            get_browser_name_from_path, get_profile_from_path,
+                            profile_files)
 from Favicon import Icons
 from search_match import rank
 
-# Get Browser Histories to load per env (true/false)
+# Search all browser profiles (default) or only the "Default" profile.
+# Missing variable (e.g. right after an update) means enabled.
+all_profiles = Tools.getEnv("all_profiles", "1") != "0"
+
+# Get Browser Histories to load per env (true/false). Chromium-based
+# browsers are resolved per profile in history_paths().
 HISTORIES = list()
 for k in HISTORY_MAP.keys():
     if Tools.getEnvBool(k):
-        HISTORIES.append(HISTORY_MAP.get(k))
+        HISTORIES.append(k if k in CHROMIUM_ROOTS else HISTORY_MAP.get(k))
 
 # Get ignored Domains settings
 d = Tools.getEnv("ignored_domains", None)
@@ -52,6 +59,14 @@ def history_paths() -> list:
     valid_hists = list()
     # write log if history db was found or not
     for h in HISTORIES:
+        if h in CHROMIUM_ROOTS:
+            found = profile_files(h, HISTORY_FILES, all_profiles)
+            if not found:
+                Tools.log(f"{h} → no history files found")
+            for c in found:
+                Tools.log(f"{c} → found")
+            valid_hists.extend(found)
+            continue
         full = os.path.join(user_dir, h)
         # Expand shell-style wildcards (e.g. for browsers with multiple
         # per-user profile directories such as ChatGPT Atlas).
@@ -146,9 +161,10 @@ def sql(db: str, browser: str) -> list:
         browser (str): Browser name
 
     Returns:
-        list: result list of tuples (Url, Title, VisiCount, Timestamp, Browser)
+        list: result list of tuples (Url, Title, VisiCount, Timestamp, Browser, Profile)
     """
     res = []
+    profile = get_profile_from_path(db)
     history_db = f"/tmp/{uuid.uuid1()}"
     try:
         shutil.copy2(db, history_db)
@@ -177,11 +193,13 @@ def sql(db: str, browser: str) -> list:
             cursor.execute(select_statement)
             r = cursor.fetchall()
             # Add browser name to each tuple
-            res.extend([(*row, browser) for row in r])
-        os.remove(history_db)  # Delete History file in /tmp
-    except sqlite3.Error as e:
-        Tools.log(f"SQL Error: {e}")
-        sys.exit(1)
+            res.extend([(*row, browser, profile) for row in r])
+    except (sqlite3.Error, OSError) as e:
+        # Skip this profile/browser only; others may still return results
+        Tools.log(f"Cannot read {db}: {e}")
+    finally:
+        if os.path.exists(history_db):
+            os.remove(history_db)  # Delete History file in /tmp
     return res
 
 
@@ -191,20 +209,21 @@ def removeDuplicates(li: list) -> list:
     If visits are equal, keeps the most recent entry.
 
     Args:
-        li(list): list of history entries (url, title, visits, timestamp, browser)
+        li(list): list of history entries (url, title, visits, timestamp, browser, profile)
 
     Returns:
         list: filtered history entries with duplicates removed
     """
     unique_entries = {}
-    for url, title, visits, timestamp, browser in li:
+    for entry in li:
+        url, visits, timestamp = entry[0], entry[2], entry[3]
         if url not in unique_entries:
-            unique_entries[url] = (url, title, visits, timestamp, browser)
+            unique_entries[url] = entry
         else:
             # Keep entry with more visits, or more recent if visits are equal
             existing = unique_entries[url]
             if visits > existing[2] or (visits == existing[2] and timestamp > existing[3]):
-                unique_entries[url] = (url, title, visits, timestamp, browser)
+                unique_entries[url] = entry
     return list(unique_entries.values())
 
 
@@ -274,8 +293,9 @@ def main():
             visits = i[2]
             last_visit = formatTimeStamp(i[3], fmt=DATE_FMT)
             browser = i[4]
-            # Combine url and browser with pipe separator
-            url_with_browser = f"{url}|{browser}"
+            profile = i[5] if len(i) > 5 else ''
+            # Combine url, browser and profile with pipe separator
+            url_with_browser = f"{url}|{browser}|{profile}"
             wf.setItem(
                 title=title,
                 subtitle=f"Last visit: {last_visit}(Visits: {visits})",

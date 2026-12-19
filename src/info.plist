@@ -182,6 +182,18 @@
 		<array>
 			<dict>
 				<key>destinationuid</key>
+				<string>0899A9C0-908D-4A32-9061-8DC000FAC6E2</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>sourceoutputuid</key>
+				<string>DCF34F9F-5D31-481F-A7AC-E527A4B63436</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
 				<string>C8B5C9B5-DF95-428D-A2CB-4DFFD4773165</string>
 				<key>modifiers</key>
 				<integer>0</integer>
@@ -337,6 +349,8 @@
 				<dict>
 					<key>browser</key>
 					<string>{var:linkinfo2}</string>
+					<key>profile</key>
+					<string>{var:linkinfo3}</string>
 					<key>url</key>
 					<string>{var:linkinfo1}</string>
 				</dict>
@@ -414,6 +428,20 @@
 			<dict>
 				<key>conditions</key>
 				<array>
+					<dict>
+						<key>inputstring</key>
+						<string></string>
+						<key>matchcasesensitive</key>
+						<false/>
+						<key>matchmode</key>
+						<integer>0</integer>
+						<key>matchstring</key>
+						<string>defaultbrowser</string>
+						<key>outputlabel</key>
+						<string>defaultbrowser</string>
+						<key>uid</key>
+						<string>DCF34F9F-5D31-481F-A7AC-E527A4B63436</string>
+					</dict>
 					<dict>
 						<key>inputstring</key>
 						<string></string>
@@ -541,6 +569,8 @@
 				<dict>
 					<key>browser</key>
 					<string>{var:linkinfo2}</string>
+					<key>profile</key>
+					<string>{var:linkinfo3}</string>
 					<key>url</key>
 					<string>{var:linkinfo1}</string>
 				</dict>
@@ -694,6 +724,8 @@
 				<dict>
 					<key>browser</key>
 					<string>{var:linkinfo2}</string>
+					<key>profile</key>
+					<string>{var:linkinfo3}</string>
 					<key>url</key>
 					<string>{var:linkinfo1}</string>
 				</dict>
@@ -762,6 +794,10 @@ The Workflow searches History and Bookmarks of the configured Browsers simultane
 Search History with keyword: `bh`  
 Search Bookmarks with keyword: `bm`
 
+### Browser Profiles
+
+History and Bookmarks of all profiles of Chromium-based browsers are searched, including bookmarks of a signed-in account (`AccountBookmarks`). Profiles are found automatically. Uncheck **Search all browser profiles** to search the `Default` profile only.
+
 ### Searching
 
 History (`bh`) and Bookmarks (`bm`) use the same search:
@@ -786,10 +822,11 @@ Results are ranked by match quality, best match first:
 
 Pressing `CMD` to enter `Other Actions...`:
 
+* `Open in Default Browser`: Opens the URL in the default Browser
 * `Copy to Clipboard`: Copies the URL into the Clipboard
-* `Open Domain`: Opens the domain  (e.g. www.google.com) in default Browser
+* `Open Domain`: Opens the domain (e.g. www.google.com) in the default Browser
 * `Open In...`: Opens the URL with the Alfred's build in Open-In other Browser
-* `Open in Source Browser`: Opens the URL in the Browser of origin
+* `Open in Source Browser`: Opens the URL in the Browser of origin, in the profile it came from
 
 ### Bookmark Location
 
@@ -1292,6 +1329,25 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 			<key>config</key>
 			<dict>
 				<key>default</key>
+				<true/>
+				<key>required</key>
+				<false/>
+				<key>text</key>
+				<string>Search all browser profiles</string>
+			</dict>
+			<key>description</key>
+			<string>Search history and bookmarks of all profiles of Chromium-based browsers. When off, only the Default profile is searched.</string>
+			<key>label</key>
+			<string>Profiles</string>
+			<key>type</key>
+			<string>checkbox</string>
+			<key>variable</key>
+			<string>all_profiles</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
 				<string>mail.google.com,mail.gmx.com</string>
 				<key>required</key>
 				<false/>
@@ -1409,7 +1465,7 @@ Results are ranked by match quality and tolerate small typos.</string>
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>4.6.2</string>
+	<string>4.7.0</string>
 	<key>webaddress</key>
 	<string>https://github.com/Acidham/chromium-hist-bookmarks</string>
 </dict>

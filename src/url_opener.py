@@ -138,13 +138,14 @@ def get_default_browser_app() -> str:
     return ''
 
 
-def _open_via_executable(app_path: str, url: str) -> bool:
+def _open_via_executable(app_path: str, url: str, extra_args: list = None) -> bool:
     """
     Hand the URL to the browser executable directly, bypassing LaunchServices.
 
     Args:
         app_path (str): Path to the .app bundle
         url (str): URL to open
+        extra_args (list, optional): Command line switches placed before the URL
 
     Returns:
         bool: True if the browser was launched
@@ -157,7 +158,7 @@ def _open_via_executable(app_path: str, url: str) -> bool:
         return False
     try:
         subprocess.Popen(
-            [binary, url],
+            [binary, *(extra_args or []), url],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             start_new_session=True)
     except Exception as e:
@@ -202,3 +203,28 @@ def open_url(url: str, app_path: str = '') -> bool:
         return False
     Tools.log(f"Opened {url}" + (f" in {app_path}" if app_path else ''))
     return True
+
+
+def open_url_in_profile(url: str, app_path: str, profile: str) -> bool:
+    """
+    Open a URL in a specific profile of a Chromium-based browser.
+
+    The profile switch is passed to the browser executable. A running browser
+    hands it over to its existing instance, which opens the URL in a window of
+    that profile. `open -a ... --args` would drop the switch in that case.
+    Falls back to open_url() if no profile is given or the launch fails.
+
+    Args:
+        url (str): URL to open
+        app_path (str): Path to the browser .app bundle
+        profile (str): Profile directory name, e.g. 'Default' or 'Profile 1'
+
+    Returns:
+        bool: True if successful, False otherwise
+    """
+    if profile and os.path.exists(app_path):
+        if _open_via_executable(app_path, url, [f"--profile-directory={profile}"]):
+            Tools.log(f"Opened {url} in profile '{profile}'")
+            return True
+        Tools.log(f"Cannot open profile '{profile}', falling back")
+    return open_url(url, app_path)
