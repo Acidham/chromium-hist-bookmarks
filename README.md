@@ -36,6 +36,11 @@ Search History with keyword: `bh`
 
 Search Bookmarks with keyword: `bm`
 
+### Hotkeys and External Triggers
+
+* **Hotkeys**: History and Bookmarks each have a Hotkey object in the workflow. No key is assigned by default, double-click the object in Alfred Preferences to set one
+* **External triggers**: other workflows can open the search with a `Call External Trigger` object, using the trigger ID `BrowserHistory` or `Bookmarks` and the workflow bundle ID `com.apple.alfred.workflow.chromium-hist`. An argument passed along is used as the search text
+
 ### Browser Profiles
 
 History and Bookmarks of **all profiles** of Chromium-based browsers are searched. The profiles are found automatically, nothing needs to be configured.
@@ -83,6 +88,10 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 This helps you quickly find where a bookmark is organized in your browser.
 
 ## Changelog
+
+### v4.8.0
+- Add Hotkeys for History and Bookmarks (no key assigned by default) (#60, #61, thanks @cdouglasnet)
+- History and Bookmarks can be opened from other workflows with the external triggers `BrowserHistory` and `Bookmarks` (#60, #61, thanks @cdouglasnet)
 
 ### v4.7.0
 - Fix Chrome bookmarks not found: bookmarks are now also read from `AccountBookmarks`, where Chrome stores the bookmarks of a signed-in account (#58, thanks @cdouglasnet for the report and the first fix in #59, and FireFingers21 on the Alfred Forum for the background)
