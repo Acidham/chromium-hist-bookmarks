@@ -182,13 +182,15 @@ def sql(db: str, browser: str) -> list:
 						history_items.url != '' order by visit_time DESC
                 """
             # SQL statement for Chromium Brothers
+            # (Roar records its own roar:// interface pages, they are left out)
             else:
                 select_statement = f"""
                     SELECT DISTINCT urls.url, urls.title, urls.visit_count, (urls.last_visit_time/1000000 + (strftime('%s', '1601-01-01')))
                     FROM urls, visits
                     WHERE urls.id = visits.url AND
                     urls.title IS NOT NULL AND
-                    urls.title != '' order by last_visit_time DESC; """
+                    urls.title != '' AND
+                    urls.url NOT LIKE 'roar://%' order by last_visit_time DESC; """
             Tools.log(select_statement)
             cursor.execute(select_statement)
             r = cursor.fetchall()

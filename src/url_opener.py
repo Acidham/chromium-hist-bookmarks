@@ -35,7 +35,8 @@ _SAFE_FRAGMENT = re.compile(r"^(?:[A-Za-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9A-Fa-f]{2
 
 # Browsers that cannot be handed a URL on the command line. LaunchServices is
 # the only way in, so such URLs stay subject to the re-encoding described above.
-_NO_ARGV_BUNDLE_IDS = ("com.apple.safari",)
+# Roar starts a second, separate instance when its executable is run again.
+_NO_ARGV_BUNDLE_IDS = ("com.apple.safari", "com.roarbrowser.roar")
 
 
 def is_launchservices_safe(url: str) -> bool:
