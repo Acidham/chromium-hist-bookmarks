@@ -27,6 +27,7 @@ BROWSER_APPS = {
     "comet": "/Applications/Comet.app",
     "crest": "/Applications/Crest.app",
     "helium": "/Applications/Helium.app",
+    "roar": "/Applications/Roar.app",
     "atlas": "/Applications/ChatGPT Atlas.app",
     "safari": "/Applications/Safari.app"
 }
@@ -48,6 +49,11 @@ HISTORY_MAP = {
     "comet": "Library/Application Support/Comet/Default/History",
     "crest": "Library/Application Support/Crest/Chromium/*/History",
     "helium": "Library/Application Support/net.imput.helium/Default/History",
+    # Roar keeps its first Space in "Default" and the others in "Space-<id>".
+    # Its bookmarks are not in Chromium's format, so it has no BOOKMARKS_MAP
+    # entry. A link from another app cannot name a Space, so it is not listed
+    # in CHROMIUM_ROOTS.
+    "roar": "Library/Application Support/Roar/[DS]*/History",
     "atlas": "Library/Application Support/com.openai.atlas/browser-data/host/*/History",
     "safari": "Library/Safari/History.db"
 }

@@ -17,6 +17,7 @@ The Workflow searches History and Bookmarks of the configured Browsers simultane
 - Comet (Perplexity AI)
 - Crest (history across all Spaces)
 - Helium
+- Roar (history across all Spaces, no bookmarks)
 - ChatGPT Atlas
 - Safari
 
@@ -88,6 +89,9 @@ When viewing bookmarks, press `SHIFT` to see the bookmark's location in your bro
 This helps you quickly find where a bookmark is organized in your browser.
 
 ## Changelog
+
+### v4.8.1
+- Add Roar browser support: history across all Spaces, no bookmarks
 
 ### v4.8.0
 - Add Hotkeys for History and Bookmarks (no key assigned by default) (#60, #61, thanks @cdouglasnet)
